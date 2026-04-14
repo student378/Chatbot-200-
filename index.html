@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>유한대 대학생활 200% 가이드 | 학생용</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:#1A3FA8; --blue2:#2554d4; --blue-l:#E8EEFF;
+  --orange:#F26522; --orange-l:#FFF3E8;
+  --teal:#2BBFB3; --teal-l:#E0F7F6;
+  --pink:#E8547A; --pink-l:#FFF0F3;
+  --green:#15803D; --green-l:#F0FDF4;
+  --gray:#F8F9FF; --border:#E0E5F0;
+  --text:#1A1A2E; --text2:#555;
+  --radius:14px; --shadow:0 4px 20px rgba(26,63,168,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:#F4F6FC;color:var(--text);min-height:100vh}
+
+/* ── 헤더 ── */
+.hero{background:linear-gradient(135deg,var(--blue) 0%,#2554d4 60%,#1e40af 100%);color:#fff;padding:32px 20px 80px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;background:rgba(255,255,255,.06);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;background:rgba(255,255,255,.04);border-radius:50%}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;margin-bottom:14px;backdrop-filter:blur(6px)}
+.hero h1{font-family:'Poppins',sans-serif;font-size:clamp(24px,6vw,36px);font-weight:900;line-height:1.2;margin-bottom:8px}
+.hero h1 span{color:#FFCC00}
+.hero p{font-size:14px;opacity:.85;margin-bottom:20px}
+.hero-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.hero-chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 12px;font-size:11px;font-weight:700;backdrop-filter:blur(4px)}
+
+/* ── 탭 네비 ── */
+.tab-nav{display:flex;background:#fff;border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{flex:none;padding:14px 18px;font-size:12px;font-weight:700;color:var(--text2);cursor:pointer;white-space:nowrap;border:none;background:none;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;display:flex;align-items:center;gap:5px}
+.tab-btn.active{color:var(--blue);border-bottom-color:var(--blue)}
+.tab-btn:hover{color:var(--blue);background:var(--blue-l)}
+
+/* ── 콘텐츠 ── */
+.tab-content{display:none;padding:20px 16px 100px;max-width:760px;margin:0 auto;animation:fadeIn .3s ease}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── 카드 ── */
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.card-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.card-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.card-title{font-size:15px;font-weight:700}
+.card-sub{font-size:11px;color:var(--text2);margin-top:2px}
+.card-body{padding:16px 18px}
+
+/* ── 섹션 타이틀 ── */
+.sec-title{font-size:18px;font-weight:900;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.sec-desc{font-size:13px;color:var(--text2);margin-bottom:18px}
+
+/* ── Q&A 블록 ── */
+.qa-block{margin-bottom:14px}
+.qa-q{background:var(--blue-l);border-radius:10px 10px 0 0;padding:12px 14px;font-size:13px;font-weight:700;color:var(--blue);display:flex;align-items:flex-start;gap:8px}
+.qa-q::before{content:'💬';flex-shrink:0}
+.qa-a{background:#fff;border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;padding:12px 14px;font-size:13px;line-height:1.7;color:var(--text);display:flex;align-items:flex-start;gap:8px}
+.qa-a::before{content:'🤖';flex-shrink:0;color:var(--teal)}
+
+/* ── 팁 박스 ── */
+.tip{background:var(--gray);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;padding:10px 14px;font-size:12px;font-weight:700;color:var(--blue);margin-top:10px}
+.tip.orange{border-color:var(--orange);color:var(--orange);background:var(--orange-l)}
+.tip.teal{border-color:var(--teal);color:var(--teal);background:var(--teal-l)}
+.tip.green{border-color:var(--green);color:var(--green);background:var(--green-l)}
+.tip.pink{border-color:var(--pink);color:var(--pink);background:var(--pink-l)}
+
+/* ── 테이블 ── */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--blue);color:#fff;padding:10px 12px;text-align:left;font-weight:700}
+td{padding:9px 12px;border-bottom:1px solid var(--border)}
+tr:nth-child(even) td{background:var(--gray)}
+tr:last-child td{border-bottom:none}
+
+/* ── 배지 ── */
+.badge{display:inline-block;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700}
+.badge-blue{background:var(--blue-l);color:var(--blue)}
+.badge-orange{background:var(--orange-l);color:var(--orange)}
+.badge-teal{background:var(--teal-l);color:var(--teal)}
+.badge-green{background:var(--green-l);color:var(--green)}
+.badge-pink{background:var(--pink-l);color:var(--pink)}
+.badge-star{background:#FFCC00;color:#7a5a00}
+
+/* ── 인포박스 ── */
+.info-row{display:flex;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;align-items:flex-start}
+.info-row:last-child{border-bottom:none}
+.info-label{font-weight:700;color:var(--blue);flex-shrink:0;min-width:80px}
+
+/* ── 퀵메뉴 그리드 ── */
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.quick-item{background:#fff;border:2px solid var(--border);border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;transition:all .2s;text-decoration:none;display:block}
+.quick-item:hover{border-color:var(--blue);background:var(--blue-l);transform:translateY(-2px)}
+.quick-item .qi-icon{font-size:24px;display:block;margin-bottom:6px}
+.quick-item .qi-label{font-size:11px;font-weight:700;color:var(--text);display:block}
+
+/* ── 연락처 카드 ── */
+.contact-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+.contact-item:last-child{border-bottom:none}
+.contact-name{font-size:13px;font-weight:700}
+.contact-work{font-size:11px;color:var(--text2);margin-top:2px}
+.contact-tel{background:var(--blue-l);color:var(--blue);font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;text-decoration:none;white-space:nowrap}
+
+/* ── 타임라인 스텝 ── */
+.steps{position:relative;padding-left:28px}
+.steps::before{content:'';position:absolute;left:10px;top:4px;bottom:4px;width:2px;background:var(--border)}
+.step{position:relative;margin-bottom:14px}
+.step-dot{position:absolute;left:-24px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 2px var(--blue)}
+.step-title{font-size:13px;font-weight:700;margin-bottom:3px}
+.step-desc{font-size:12px;color:var(--text2);line-height:1.6}
+
+/* ── 홈 섹션 ── */
+.home-welcome{background:linear-gradient(135deg,var(--blue-l),#fff);border:1px solid var(--blue);border-radius:var(--radius);padding:20px;margin-bottom:18px;text-align:center}
+.home-welcome h2{font-size:18px;font-weight:900;color:var(--blue);margin-bottom:6px}
+.home-welcome p{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* ── 챗봇 섹션 ── */
+.chatbot-hero{background:linear-gradient(135deg,#0f1f5c,#1A3FA8);border-radius:var(--radius);padding:22px;color:#fff;text-align:center;margin-bottom:16px}
+.chatbot-hero h3{font-size:18px;font-weight:900;margin-bottom:6px}
+.chatbot-hero p{font-size:12px;opacity:.8;line-height:1.6}
+.can-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.can-item{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px;font-size:12px;display:flex;align-items:center;gap:6px}
+.cant-list{display:flex;flex-direction:column;gap:6px}
+.cant-item{display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 12px;background:var(--pink-l);border-radius:8px;color:var(--pink)}
+
+/* ── 반응형 ── */
+@media(max-width:480px){
+  .quick-grid{grid-template-columns:repeat(3,1fr)}
+  .can-list{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- 히어로 -->
+<div class="hero">
+  <div class="hero-badge">🎓 2026학년도 1학기</div>
+  <h1>유한대 생활<br><span>200% 가이드</span></h1>
+  <p>수강신청부터 웰니스현황까지, 학교생활 모든 것!</p>
+  <div class="hero-chips">
+    <span class="hero-chip">📚 수강·출결</span>
+    <span class="hero-chip">💰 장학·등록금</span>
+    <span class="hero-chip">🏋️ 웰니스</span>
+    <span class="hero-chip">🤖 유한봇</span>
+    <span class="hero-chip">📞 연락처</span>
+  </div>
+</div>
+
+<!-- 탭 네비 -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('home',this)">🏠 홈</button>
+  <button class="tab-btn" onclick="showTab('haksa',this)">📚 학사안내</button>
+  <button class="tab-btn" onclick="showTab('jangha',this)">💰 장학·등록금</button>
+  <button class="tab-btn" onclick="showTab('campus',this)">🏫 캠퍼스</button>
+  <button class="tab-btn" onclick="showTab('chatbot',this)">🤖 유한봇 가이드</button>
+  <button class="tab-btn" onclick="showTab('contact',this)">📞 연락처</button>
+</nav>
+
+<!-- ══ 홈 탭 ══ -->
+<div id="home" class="tab-content active">
+  <div class="home-welcome">
+    <h2>👋 안녕하세요, 유한인!</h2>
+    <p>이 가이드 하나면 학교생활 걱정 끝!<br>아래 빠른 메뉴에서 원하는 정보를 바로 찾아보세요.</p>
+  </div>
+
+  <div class="sec-title">⚡ 빠른 메뉴</div>
+  <p class="sec-desc">자주 찾는 정보를 바로 확인하세요</p>
+  <div class="quick-grid">
+    <a class="quick-item" onclick="showTab('haksa',null);setTimeout(()=>scrollTo('s-sugang'),100)">
+      <span class="qi-icon">📚</span><span class="qi-label">수강신청</span>
+    </a>
+    <a class="quick-item" onclick="showTab('haksa',null);setTimeout(()=>scrollTo('s-ejchul'),100)">
+      <span class="qi-icon">📱</span><span class="qi-label">전자출결</span>
+    </a>
+    <a class="quick-item" onclick="showTab('haksa',null);setTimeout(()=>scrollTo('s-gongjul'),100)">
+      <span class="qi-icon">✅</span><span class="qi-label">공결신청</span>
+    </a>
+    <a class="quick-item" onclick="showTab('haksa',null);setTimeout(()=>scrollTo('s-hyuha'),100)">
+      <span class="qi-icon">🏠</span><span class="qi-label">휴학</span>
+    </a>
+    <a class="quick-item" onclick="showTab('haksa',null);setTimeout(()=>scrollTo('s-jorop'),100)">
+      <span class="qi-icon">🎓</span><span class="qi-label">졸업</span>
+    </a>
+    <a class="quick-item" onclick="showTab('jangha',null)">
+      <span class="qi-icon">💰</span><span class="qi-label">장학금</span>
+    </a>
+    <a class="quick-item" onclick="showTab('jangha',null);setTimeout(()=>scrollTo('s-deungnok'),100)">
+      <span class="qi-icon">💳</span><span class="qi-label">등록금</span>
+    </a>
+    <a class="quick-item" onclick="showTab('campus',null)">
+      <span class="qi-icon">📖</span><span class="qi-label">도서관</span>
+    </a>
+    <a class="quick-item" onclick="showTab('campus',null);setTimeout(()=>scrollTo('s-bogeon'),100)">
+      <span class="qi-icon">🏥</span><span class="qi-label">보건실</span>
+    </a>
+    <a class="quick-item" onclick="showTab('campus',null);setTimeout(()=>scrollTo('s-heup'),100)">
+      <span class="qi-icon">🚬</span><span class="qi-label">흡연구역</span>
+    </a>
+    <a class="quick-item" onclick="showTab('campus',null);setTimeout(()=>scrollTo('s-siksa'),100)">
+      <span class="qi-icon">🍔</span><span class="qi-label">학식</span>
+    </a>
+    <a class="quick-item" onclick="showTab('campus',null);setTimeout(()=>scrollTo('s-cheonwon'),100)">
+      <span class="qi-icon">🍙</span><span class="qi-label">천원의아침밥</span>
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--teal-l)">🏋️</div>
+      <div><div class="card-title">웰니스스테이션 현황</div><div class="card-sub">4호관 4층 | 실시간 이용인원</div></div>
+    </div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:var(--teal-l);border-radius:10px;padding:12px;text-align:center">
+          <div style="font-size:20px;margin-bottom:4px">💪</div>
+          <div style="font-size:11px;color:var(--teal);font-weight:700">헬스장</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px">09:30~17:30</div>
+        </div>
+        <div style="background:var(--blue-l);border-radius:10px;padding:12px;text-align:center">
+          <div style="font-size:20px;margin-bottom:4px">🏓</div>
+          <div style="font-size:11px;color:var(--blue);font-weight:700">탁구장</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px">09:30~17:30</div>
+        </div>
+        <div style="background:var(--orange-l);border-radius:10px;padding:12px;text-align:center">
+          <div style="font-size:20px;margin-bottom:4px">🎤</div>
+          <div style="font-size:11px;color:var(--orange);font-weight:700">코인노래방</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px">09:30~17:30</div>
+        </div>
+        <div style="background:var(--pink-l);border-radius:10px;padding:12px;text-align:center">
+          <div style="font-size:20px;margin-bottom:4px">📸</div>
+          <div style="font-size:11px;color:var(--pink);font-weight:700">인생네컷</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px">09:30~17:30</div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--text2);margin-top:10px;text-align:center">실시간 현황은 대학생활안내 PWA [웰니스현황] 탭에서 확인!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 학사안내 탭 ══ -->
+<div id="haksa" class="tab-content">
+
+  <!-- 수강신청 -->
+  <div id="s-sugang" class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--blue-l)">📚</div>
+      <div><div class="card-title">수강신청</div><div class="card-sub">유한포털시스템 이용</div></div>
+    </div>
+    <div class="card-body">
+      <div class="qa-block">
+        <div class="qa-q">수강신청 어떻게 해?</div>
+        <div class="qa-a">유한포털시스템(portal.yuhan.ac.kr)에서 소속 학과 교육과정에 맞게 신청해요!</div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-q">수강 가능 학점이 몇 점이야?</div>
+        <div class="qa-a">전문학사(2019이후) 15~21학점 / 학사전공심화 10~18학점. 재수강·전과생 등은 24학점까지 가능!</div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-q">수강정정은 언제까지?</div>
+        <div class="qa-a">개강 후 3일간 직접 정정 가능. 이후 2일간은 학과사무실 통해서만 가능해요.</div>
+      </div>
+      <div class="tip">💡 키워드: "수강신청" "수강정정" "학점신청" "수강방법"</div>
+    </div>
+  </div>
+
+  <!-- 전자출결 -->
+  <div id="s-ejchul" class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--blue-l)">📱</div>
+      <div><div class="card-title">전자출결</div><div class="card-sub">유한출결 앱 설치 필수</div></div>
+    </div>
+    <div class="card-body">
+      <div class="qa-block">
+        <div class="qa-q">전자출결 앱 어디서 받아?</div>
+        <div class="qa-a">앱스토어·구글플레이에서 <b>유한출결 학생용</b> 검색 후 설치! 항상 최신 버전으로 업데이트 필수.</div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-q">출석·지각·결석 기준이 뭐야?</div>
+        <div class="qa-a">출석: 수업 4분 전 ~ 수업 후 4분 59초 / 지각: 5분~19분 59초 / 결석: 20분 이후</div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-q">교수님이 수업시작 버튼 안 누르면?</div>
+        <div class="qa-a">수업 시작 9분 전~14분 59초 이내 클릭해야 해요. 15분 지나면 자동으로 결강 처리!</div>
+      </div>
+      <div class="tbl-wrap" style="margin-top:10px">
+        <table>
+          <tr><th>구분</th><th>기준 시간</th></tr>
+          <tr><td>✅ 출석</td><td>수업 4분 전 ~ 수업 후 4분 59초</td></tr>
+          <tr><td>⚠️ 지각</td><td>수업 후 5분 ~ 19분 59초</td></tr>
+          <tr><td>❌ 결석</td><td>수업 후 20분 이후</td></tr>
+        </table>
+      </div>
+      <div class="tip">💡 키워드: "전자출결" "출결앱" "지각기준" "결석기준"</div>
+    </div>
+  </div>
+
+  <!-- 공결신청 -->
+  <div id="s-gongjul" class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--orange-l)">✅</div>
+      <div><div class="card-title">공결신청</div><div class="card-sub">공결 vs 단순출결정정 구분 중요!</div></div>
+    </div>
+    <div class="card-body">
+      <div class="qa-block">
+        <div class="qa-q">공결이랑 단순 출결정정이 달라?</div>
+        <div class="qa-a"><b>공결인정</b>: 결혼·입원 등 학칙 사유 → 앱으로 신청+증빙자료 첨부<br><b>단순 출결정정</b>: 시스템 오류 등 → 담당교수에게 직접 문의 (앱 신청 시 반려됨)</div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-q">결석이 너무 많으면?</div>
+        <div class="qa-a">공결 포함 결석이 수업시수의 <b>1/4 초과 시 학점 미부여(F 또는 NP)</b>! 반드시 확인하세요.</div>
+      </div>
+      <div style="margin-top:12px">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--orange)">📋 공결인정 주요 사유</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>사유</th><th>인정일수</th><th>증빙서류</th></tr>
+            <tr><td>징병검사</td><td>검사당일+2일</td><td>관련 공문서</td></tr>
+            <tr><td>민방위 훈련</td><td>훈련기간</td><td>관련 공문서</td></tr>
+            <tr><td>본인 결혼</td><td>7일</td><td>청첩장</td></tr>
+            <tr><td>배우자·부모 사망</td><td>5일</td><td>사망진단서+가족관계확인</td></tr>
+            <tr><td>본인 입원(질병)</td><td>14일 이내</td><td>입퇴원확인서·진단서</td></tr>
+            <tr><td>본인 출산</td><td>20일</td><td>진단서</td></tr>
+            <tr><td>배우자 출산</td><td>5일</td><td>진단서+가족관계확인</td></tr>
+            <tr><td>졸업예정자 취업</td><td>해당일</td><td>취업 증빙서류</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="tip orange">💡 키워드: "공결" "공결신청" "결석인정" "출결변경"</div>
+    </div>
+  </div>
+
+  <!-- 휴학 -->
+  <div id="s-hyuha" class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--teal-l)">🏠</div>
+      <div><div class="card-title">휴학</div><div class="card-sub">일반휴학 / 군입대휴학</div></div>
+    </div>
+    <div class="card-body">
+      <div class="qa-block">
+        <div class="qa-q">휴학 언제까지 신청해?</div>
+        <div class="qa-a">매학기 휴학신청기간 ~ 기말고사 전까지. 1학년 1학기는 휴학 불가! 최대 4회까지 신청 가능.</div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-q">휴학 후 복학하면 등록금 더 내야 해?</div>
+        <div class="qa-a">등록금 납부 후 일반휴학한 경우, 복학 시 추가 납부 기준이 달라요.</div>
+      </div>
+      <div class="tbl-wrap" style="margin:10px 0">
+        <table>
+          <tr><th>휴학 시점</th><th>복학 시 추가 납부</th></tr>
+          <tr><td>학기 개시 30일 이내</td><td>추가 납부 없음 ✅</td></tr>
+          <tr><td>30일~60일 이내</td><td>등록금의 1/3 추가</td></tr>
+          <tr><td>60일~90일 이내</td><td>등록금의 1/2 추가</td></tr>
+          <tr><td>90일 이후</td><td>등록금 전액 추가 ⚠️</td></tr>
+        </table>
+      </div>
+      <div class="qa-block">
+        <div class="qa-q">군대 가는데 어떻게 해?</div>
+        <div class="qa-a">입대 10일 전부터 입대 전까지 군입대휴학 온라인 신청! 일반휴학 중이라면 반드시 <b>휴학기간변경(군입대)</b> 추가 신청 필수!</div>
+      </div>
+      <div class="tip teal">💡 키워드: "휴학" "군입대휴학" "복학" "휴학방법"</div>
+    </div>
+  </div>
+
+  <!-- 졸업 -->
+  <div id="s-jorop" class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--pink-l)">🎓</div>
+      <div><div class="card-title">졸업 기준</div><div class="card-sub">전문학사 졸업이수 조건</div></div>
+    </div>
+    <div class="card-body">
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>학제</th><th>교양</th><th>전공</th><th>총 이수</th></tr>
+          <tr><td>2년제</td><td>8학점 이상</td><td>60학점 이상</td><td><b>72학점 이상</b></td></tr>
+          <tr><td>3년제</td><td>12학점 이상</td><td>90학점 이상</td><td><b>108학점 이상</b></td></tr>
+        </table>
+      </div>
+      <div style="background:var(--pink-l);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:12.5px;border-left:4px solid var(--pink)">
+        🆕 <b>2026학번부터</b> 기초융합교육원 지정 영어과목 <b>2학점</b>을 추가로 이수해야 졸업 가능!
+      </div>
+      <div class="qa-block" style="margin-top:12px">
+        <div class="qa-q">재수강 기준이 뭐야?</div>
+        <div class="qa-a">C+ 이하(C+·C0·D+·D0·F) 과목 재수강 가능. 재수강 시 최대 <b>A0(4.0)</b>까지만 부여돼요.</div>
+      </div>
+      <div class="tip pink">💡 키워드: "졸업" "졸업요건" "졸업학점" "재수강"</div>
+    </div>
+  </div>
+
+  <!-- 증명서 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--gray)">📄</div>
+      <div><div class="card-title">증명서 발급</div><div class="card-sub">24시간 자동발급기 이용 가능</div></div>
+    </div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-title">🏧 자동발급기 (즉시발급)</div>
+          <div class="step-desc">유재라관(8호관) 1층 / 1호관 3층 — 24시간 이용 가능</div>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-title">💻 인터넷 발급</div>
+          <div class="step-desc">유한대 홈페이지 → 인터넷 증명발급서비스 (unc.doculink.co.kr)</div>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="step-title">🏛️ 정부24 민원발급</div>
+          <div class="step-desc">gov.kr에서 신청 후 교부기관 선택하여 수령</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+        <span class="badge badge-blue">재학증명서</span>
+        <span class="badge badge-blue">휴학증명서</span>
+        <span class="badge badge-blue">성적증명서</span>
+        <span class="badge badge-blue">졸업증명서</span>
+        <span class="badge badge-blue">졸업예정증명서</span>
+        <span class="badge badge-blue">수료증명서</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ 장학·등록금 탭 ══ -->
+<div id="jangha" class="tab-content">
+
+  <!-- 장학금 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--green-l)">💰</div>
+      <div><div class="card-title">장학금 종류</div><div class="card-sub">교내·교외·국가장학금 총망라</div></div>
+    </div>
+    <div class="card-body">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="background:var(--blue-l);border-radius:10px;padding:12px">
+          <div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:6px">1. 성적·입학 우수</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.6">이사장 장학 / 유한학원 장학 / 신입생 성적 장학 / 성적 장학 / 유한STEP-UP 장학(성적향상자)</div>
+        </div>
+        <div style="background:var(--orange-l);border-radius:10px;padding:12px">
+          <div style="font-size:12px;font-weight:700;color:var(--orange);margin-bottom:6px">2. 복지·가계지원</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.6">유한희망(저소득) / 유한사랑(장애학생) / 유한글로벌(다문화) / 보훈 장학 / 북한이탈주민 장학</div>
+        </div>
+        <div style="background:var(--teal-l);border-radius:10px;padding:12px">
+          <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px">3. 활동·공로</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.6">공로 장학 / 간부 장학 / 교내봉사 장학 / 기자 장학</div>
+        </div>
+        <div style="background:var(--pink-l);border-radius:10px;padding:12px">
+          <div style="font-size:12px;font-weight:700;color:var(--pink);margin-bottom:6px">4. 가족·교직원 연계</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.6">직계자녀 장학 / 교직원 배우자·형제 장학 / 동문자녀 장학금</div>
+        </div>
+        <div style="background:var(--green-l);border-radius:10px;padding:12px">
+          <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:6px">5. 교외·국가장학금</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.6">국가장학금(kosaf.go.kr 별도 신청) / P-TECH 특별장학금 / 일학습병행 특별장학금 / 교외 장학재단</div>
+        </div>
+      </div>
+      <div style="background:var(--orange-l);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:12px;border-left:4px solid var(--orange)">
+        ⚠️ <b>국가장학금</b>은 한국장학재단(kosaf.go.kr)에서 <b>별도 신청 필수!</b> 기간 내 미신청 시 자동탈락.
+      </div>
+      <div class="tip green">💡 키워드: "장학금" "교내장학" "국가장학금" "한국장학재단"<br>📞 학생복지팀 02-2610-0330~2</div>
+    </div>
+  </div>
+
+  <!-- 등록금 -->
+  <div id="s-deungnok" class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--blue-l)">💳</div>
+      <div><div class="card-title">등록금 안내</div><div class="card-sub">2026학년도 1학기 계열별 금액</div></div>
+    </div>
+    <div class="card-body">
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>계열</th><th>1학년</th><th>2·3학년</th></tr>
+          <tr><td>인문사회B</td><td>3,319,000원</td><td>3,006,000원</td></tr>
+          <tr><td>인문사회A</td><td>3,412,000원</td><td>3,097,000원</td></tr>
+          <tr><td>공학/예능</td><td>3,666,000원</td><td>3,345,000원</td></tr>
+          <tr><td>자연과학A</td><td>3,758,000원</td><td>3,434,000원</td></tr>
+          <tr><td>자연과학B</td><td>3,864,000원</td><td>3,538,000원</td></tr>
+        </table>
+      </div>
+      <div style="font-size:11px;color:var(--text2);margin-top:6px">※ 자치비 포함 납입 총액 기준</div>
+      <div class="qa-block" style="margin-top:14px">
+        <div class="qa-q">등록금 어떻게 납부해?</div>
+        <div class="qa-a">유한포털시스템 → 가상계좌 번호 확인 → 은행 납부. 분할납부도 가능해요!</div>
+      </div>
+      <div class="qa-block">
+        <div class="qa-q">교육비납입증명서 발급 방법은?</div>
+        <div class="qa-a">① 유재라관 1층 자동발급기(즉시발급) ② 증명발급센터 홈페이지 ③ 정부24 신청</div>
+      </div>
+      <div class="tip">💡 키워드: "등록금" "납부" "분할납부" "얼마" "교육비납입증명서"<br>📞 총무회계팀 02-2610-0463</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ 캠퍼스 탭 ══ -->
+<div id="campus" class="tab-content">
+
+  <!-- 식사 -->
+  <div id="s-siksa" class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--orange-l)">🍔</div>
+      <div><div class="card-title">식당·편의점</div><div class="card-sub">교내 식사 안내</div></div>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="info-label">🍛 학생식당</span><span>4호관(학생회관) 2층 / 학기중 11:00~14:00</span></div>
+      <div class="info-row"><span class="info-label">🍲 교직원식당</span><span>4호관 3층 / 상시 11:30~13:30</span></div>
+      <div class="info-row"><span class="info-label">🏪 편의점</span><span>5호관 1층 / 학기중 08:30~18:00 (방학중 15:00까지)</span></div>
+      <div class="tip orange">💡 오늘 메뉴 → 유한봇에게 "오늘 학식 메뉴"라고 물어보세요!</div>
+    </div>
+  </div>
+
+  <!-- 천원의아침밥 -->
+  <div id="s-cheonwon" class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--orange-l)">🍙</div>
+      <div><div class="card-title">천원의 아침밥</div><div class="card-sub">단돈 1,000원으로 따뜻한 아침을!</div></div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:13px;line-height:1.7;margin-bottom:12px">재학생 누구나 단돈 1,000원으로 든든하고 따뜻한 아침을 먹을 수 있어요! 오늘의 메뉴와 신청 방법은 전용 페이지에서 확인하세요.</p>
+      <a href="https://student378.github.io/yuhan-breakfast/" target="_blank" style="display:block;background:var(--blue);color:#fff;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:700;font-size:13px">👉 천원의 아침밥 전용 페이지 바로가기</a>
+      <div class="tip orange" style="margin-top:10px">📞 문의: 입학·학생처 02-2610-0330</div>
+    </div>
+  </div>
+
+  <!-- 도서관 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--teal-l)">📖</div>
+      <div><div class="card-title">도서관</div><div class="card-sub">7호관(유일한기념관) 4~6층</div></div>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="info-label">📍 위치</span><span>7호관(유일한기념관) 4~6층</span></div>
+      <div class="info-row"><span class="info-label">🕐 운영시간</span><span>열람실 평일·주말 09:00~23:00 (학기중)</span></div>
+      <div class="info-row"><span class="info-label">🛎️ 시설</span><span>스터디룸, QUIET STUDY ZONE, PC·복합기, 영화 관람</span></div>
+      <div class="info-row"><span class="info-label">📞 문의</span><span>지식정보팀 02-2610-0346~7</span></div>
+      <div class="tip teal">💡 키워드: "도서관" "열람실" "대출" "스터디룸"</div>
+    </div>
+  </div>
+
+  <!-- 보건실 -->
+  <div id="s-bogeon" class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--pink-l)">🏥</div>
+      <div><div class="card-title">보건실</div><div class="card-sub">1호관 1302호</div></div>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="info-label">📍 위치</span><span>1호관 1302호</span></div>
+      <div class="info-row"><span class="info-label">🕐 운영</span><span>학기중 09:00~18:00 / 방학중 16:00까지</span></div>
+      <div class="info-row"><span class="info-label">💊 이용</span><span>학생증 제시 후 처방전 없이 약 수령·침대 안정 가능</span></div>
+      <div class="info-row"><span class="info-label">📞 문의</span><span>02-2610-0335</span></div>
+      <div style="background:var(--green-l);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:12px;border-left:4px solid var(--green)">
+        🌱 <b>2026년 금연클리닉(무료)</b> — 4·5·6월 매주 화요일 13:00~15:00 (7호관 4층)<br>6개월 성공 시 문화상품권 증정! 📞 02-2610-0335
+      </div>
+      <div class="tip pink">💡 키워드: "보건실" "약" "응급" "다침"</div>
+    </div>
+  </div>
+
+  <!-- 흡연구역 -->
+  <div id="s-heup" class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--green-l)">🚬</div>
+      <div><div class="card-title">흡연구역</div><div class="card-sub">지정된 장소에서만 흡연 가능</div></div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:12.5px;margin-bottom:10px">교내 전 구역이 원칙적으로 <b>금연구역</b>입니다. 아래 지정 장소에서만 흡연 가능해요.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+        <span class="badge badge-orange">1호관 옥상(2호관 쪽)</span>
+        <span class="badge badge-orange">2호관 옥상(1호관 쪽)</span>
+        <span class="badge badge-orange">5호관 옥상(4호관 쪽)</span>
+        <span class="badge badge-orange">7호관 옥상</span>
+        <span class="badge badge-orange">8호관 옥상</span>
+        <span class="badge" style="background:#eee;color:#999">1호관 1층 EV 앞 (폐쇄예정)</span>
+      </div>
+      <div class="tip green">💡 키워드: "흡연구역" "담배" "금연클리닉"<br>📞 보건실 02-2610-0335</div>
+    </div>
+  </div>
+
+  <!-- 웰니스 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--teal-l)">🏋️</div>
+      <div><div class="card-title">웰니스스테이션</div><div class="card-sub">4호관 4층 | 학기중 09:30~17:30</div></div>
+    </div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        <div style="background:var(--teal-l);border-radius:8px;padding:10px;text-align:center">💪 <b>헬스장</b></div>
+        <div style="background:var(--blue-l);border-radius:8px;padding:10px;text-align:center">🏓 <b>탁구장</b></div>
+        <div style="background:var(--orange-l);border-radius:8px;padding:10px;text-align:center">🎤 <b>코인노래방</b></div>
+        <div style="background:var(--pink-l);border-radius:8px;padding:10px;text-align:center">📸 <b>인생네컷</b></div>
+      </div>
+      <div class="tip teal">💡 실시간 현황 → 유한봇에서 "웰니스현황" 버튼 클릭!</div>
+    </div>
+  </div>
+
+  <!-- 주차 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--blue-l)">🚗</div>
+      <div><div class="card-title">주차 안내</div><div class="card-sub">일반 주차 및 정기권</div></div>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="info-label">💰 일반요금</span><span>최초 30분 1,500원 / 초과 10분당 500원</span></div>
+      <div class="info-row"><span class="info-label">📅 학기권</span><span>70,000원</span></div>
+      <div class="info-row"><span class="info-label">📅 월정기권</span><span>15,000원</span></div>
+      <div class="info-row"><span class="info-label">💻 온라인구매</span><span>km-park.com (케이엠파크)</span></div>
+      <div class="info-row"><span class="info-label">🏢 현장구매</span><span>정문 구 경비초소 / 평일 10:00~14:00</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ 유한봇 가이드 탭 ══ -->
+<div id="chatbot" class="tab-content">
+
+  <div class="chatbot-hero">
+    <div style="font-size:40px;margin-bottom:10px">🤖</div>
+    <h3>유한봇 활용 200% 가이드</h3>
+    <p>이걸 알면 캠퍼스 생활이 10배 편해진다!</p>
+  </div>
+
+  <!-- 할 수 있는 것 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--green-l)">✅</div>
+      <div><div class="card-title">유한봇으로 할 수 있는 것</div></div>
+    </div>
+    <div class="card-body">
+      <div class="can-list" style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;background:var(--green-l);border-radius:8px">✅ 수강신청·전자출결·공결·휴학·졸업 안내</div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;background:var(--green-l);border-radius:8px">✅ 장학금 종류·등록금 금액표 즉시 확인</div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;background:var(--green-l);border-radius:8px">✅ 도서관·보건실·흡연구역·학식 안내</div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;background:var(--green-l);border-radius:8px">✅ 웰니스스테이션 실시간 자리 현황</div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;background:var(--green-l);border-radius:8px">✅ 56개 학과 전화번호·위치 자동 검색</div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;background:var(--green-l);border-radius:8px">✅ 힐링카페·주차·증명서·와이파이 안내</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 잘 물어보는 법 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--blue-l)">💡</div>
+      <div><div class="card-title">이렇게 물어보면 더 잘 답해줘요!</div></div>
+    </div>
+    <div class="card-body">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="background:var(--blue-l);border-radius:8px;padding:10px 12px;font-size:12.5px"><b>짧고 자연스럽게:</b> "배고파", "코노 자리 있어?", "장학금 종류"</div>
+        <div style="background:var(--blue-l);border-radius:8px;padding:10px 12px;font-size:12.5px"><b>오타·줄임말도 OK:</b> "코노", "헬스", "국장(→국가장학금)"</div>
+        <div style="background:var(--blue-l);border-radius:8px;padding:10px 12px;font-size:12.5px"><b>학과명 그대로:</b> "기계공학과 전화번호", "항공서비스학과 어디야?"</div>
+        <div style="background:var(--blue-l);border-radius:8px;padding:10px 12px;font-size:12.5px"><b>감정 표현도 OK:</b> "힘들어", "스트레스 받아" → 공감+힐링카페 안내</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13개 빠른메뉴 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--orange-l)">⭐</div>
+      <div><div class="card-title">챗봇 빠른 메뉴 13개</div><div class="card-sub">상단 버튼 클릭 시 즉시 답변!</div></div>
+    </div>
+    <div class="card-body">
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>버튼</th><th>물어보면 알려주는 것</th></tr>
+          <tr><td>📚 수강신청</td><td>수강 방법·학점 범위·정정 기간</td></tr>
+          <tr><td>📱 전자출결</td><td>앱 설치 링크+출석/지각/결석 기준</td></tr>
+          <tr><td>✅ 공결신청</td><td>공결 vs 단순정정 구분·11가지 인정사유</td></tr>
+          <tr><td>🏠 휴학</td><td>일반/군입대 절차·복학 시 등록금 추가납부</td></tr>
+          <tr><td>🎓 졸업</td><td>2년제/3년제 졸업이수 학점</td></tr>
+          <tr><td>💰 장학금</td><td>교내·교외·국가장학금 전체 목록</td></tr>
+          <tr><td>💳 등록금</td><td>계열별 금액표·납부방법·증명서 발급</td></tr>
+          <tr><td>📖 도서관</td><td>위치(7호관 4~6층)·운영시간(~23:00)</td></tr>
+          <tr><td>🏥 보건실</td><td>1호관 1302호·운영시간·이용방법</td></tr>
+          <tr><td>🚬 흡연구역</td><td>지정 6개소·금연클리닉 안내</td></tr>
+          <tr><td>🍔 학식</td><td>학생식단·교직원식단 홈페이지 링크</td></tr>
+          <tr><td>🍙 천원의 아침밥</td><td>전용 페이지 링크 제공</td></tr>
+          <tr><td>🏋️ 웰니스현황</td><td>헬스·탁구·코노·인생네컷 실시간 현황</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 꿀팁 모음 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:#FFF8DC">🍯</div>
+      <div><div class="card-title">꿀팁 모음 (빠른 참조표)</div></div>
+    </div>
+    <div class="card-body">
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>이렇게 입력하면</th><th>유한봇이 알려주는 것</th></tr>
+          <tr><td>"기계공학과"</td><td>학과 전화번호+위치 즉시 안내 (56개 학과)</td></tr>
+          <tr><td>"힘들어" / "스트레스"</td><td>위로 메시지+힐링카페 연락처</td></tr>
+          <tr><td>"오늘 학식 메뉴"</td><td>식단표 홈페이지 링크 2개</td></tr>
+          <tr><td>"주차 정기권"</td><td>금액+KM-Park 4단계 구매방법</td></tr>
+          <tr><td>"연락처" / "전화번호"</td><td>6개 주요 부서 전화번호 목록</td></tr>
+          <tr><td>"재수강 기준"</td><td>C+ 이하 가능·최대 A0까지</td></tr>
+          <tr><td>"전과 신청"</td><td>자격·기간·서류·횟수 안내</td></tr>
+          <tr><td>"와이파이 안 돼"</td><td>Yuhan_2G/5G/eduroam 접속 방법</td></tr>
+          <tr><td>"총장님"</td><td>제8대 총장 장은영 인사말 전문</td></tr>
+          <tr><td>"공지사항"</td><td>학교 홈페이지 공지사항 바로가기</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 못 하는 것 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--pink-l)">❌</div>
+      <div><div class="card-title">유한봇이 못 하는 것</div></div>
+    </div>
+    <div class="card-body">
+      <div class="cant-list">
+        <div class="cant-item">✗ 내 성적·장학금 수혜 여부 조회 → 포탈시스템 직접 확인</div>
+        <div class="cant-item">✗ 오늘 이후 최신 공지 → 학교 홈페이지 공지사항</div>
+        <div class="cant-item">✗ 개인 맞춤 수강 조언 → 학과사무실·학사지원팀 문의</div>
+        <div class="cant-item">✗ 날씨·뉴스 등 외부 정보 → 일반 포털(네이버·구글)</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ 연락처 탭 ══ -->
+<div id="contact" class="tab-content">
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--blue-l)">📞</div>
+      <div><div class="card-title">주요 부서 연락처</div><div class="card-sub">궁금하면 바로 전화하세요!</div></div>
+    </div>
+    <div class="card-body" id="contactList"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon" style="background:var(--orange-l)">💡</div>
+      <div><div class="card-title">어디에 물어봐야 할지 모를 때</div></div>
+    </div>
+    <div class="card-body">
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>이런 상황이면</th><th>연락처</th></tr>
+          <tr><td>수강신청·성적·휴학·복학</td><td>학사지원팀 02-2610-0312~6</td></tr>
+          <tr><td>장학금·학자금대출</td><td>학생복지팀 02-2610-0330~2</td></tr>
+          <tr><td>마음이 힘들 때</td><td>힐링카페(학생상담센터) 02-2610-0356~7</td></tr>
+          <tr><td>몸이 아플 때</td><td>보건실 02-2610-0335</td></tr>
+          <tr><td>취업·진로·자소서</td><td>일자리지원처 02-2610-0422</td></tr>
+          <tr><td>도서 대출·열람실</td><td>지식정보팀 02-2610-0346~7</td></tr>
+          <tr><td>등록금 납부</td><td>총무회계팀 02-2610-0463</td></tr>
+          <tr><td>시설 고장·수리</td><td>시설안전관재팀 02-2610-0470~8</td></tr>
+          <tr><td>성희롱·갑질 신고</td><td>인권센터 02-2610-0371</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// 탭 전환
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  else {
+    const btns = document.querySelectorAll('.tab-btn');
+    const map = {home:0,haksa:1,jangha:2,campus:3,chatbot:4,contact:5};
+    if (map[id]!==undefined) btns[map[id]].classList.add('active');
+  }
+  window.scrollTo(0, 0);
+}
+
+// 연락처 렌더
+const contacts = [
+  {name:'학생복지팀', work:'장학금·학자금대출·복지', tel:'02-2610-0330'},
+  {name:'학사지원팀', work:'수강·성적·휴복학·학적', tel:'02-2610-0312'},
+  {name:'입학지원팀', work:'신입생·편입 안내', tel:'02-2610-0401'},
+  {name:'학생상담센터(힐링카페)', work:'심리상담·진로상담', tel:'02-2610-0356'},
+  {name:'보건실', work:'의료·건강·금연클리닉', tel:'02-2610-0335'},
+  {name:'일자리지원처', work:'취업·진로·현장실습', tel:'02-2610-0422'},
+  {name:'지식정보팀(도서관)', work:'도서대출·열람실', tel:'02-2610-0346'},
+  {name:'총무회계팀', work:'등록금 납부', tel:'02-2610-0463'},
+  {name:'미디어홍보센터', work:'홍보대사·홍보', tel:'02-2610-0362'},
+  {name:'대외협력팀', work:'국제교류·해외연수', tel:'02-2610-0411'},
+  {name:'인권센터', work:'성희롱·갑질신고', tel:'02-2610-0371'},
+];
+const cl = document.getElementById('contactList');
+cl.innerHTML = contacts.map(c => `
+  <div class="contact-item">
+    <div><div class="contact-name">${c.name}</div><div class="contact-work">${c.work}</div></div>
+    <a href="tel:${c.tel}" class="contact-tel">📞 ${c.tel}</a>
+  </div>`).join('');
+</script>
+</body>
+</html>
